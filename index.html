@@ -14,7 +14,7 @@
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   :root[data-theme="light"]{--bg:#eceae4;--bg2:#e5e3dc;--stage:#e8e6e0;--ink:#171615;--soft:#54534e;--muted:#8a8984;--line:rgba(23,22,21,.24);--hair:rgba(23,22,21,.1);--acc:#171615;--scene1:#f1f0eb;--scene2:#d4d2cc}
   :root[data-theme="dark"]{--bg:#0e0e0c;--bg2:#141311;--stage:#121110;--ink:#ecebe5;--soft:#aeaca6;--muted:#7b7a75;--line:rgba(236,235,229,.2);--hair:rgba(236,235,229,.1);--acc:#ecebe5;--scene1:#1a1917;--scene2:#090806}
-  :root{--serif:'Cormorant Garamond',Garamond,Georgia,serif;--deco:'Italiana',Georgia,serif;--sans:'Inter',-apple-system,Helvetica,Arial,sans-serif;--gut:clamp(18px,4vw,54px)}
+  :root{--serif:'Cormorant Garamond',Garamond,Georgia,serif;--deco:'Italiana',Georgia,serif;--sans:'Inter',-apple-system,Helvetica,Arial,sans-serif;--gut:clamp(18px,4vw,54px);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden;transition:background .9s ease,color .9s ease}
   a{color:inherit;text-decoration:none}
@@ -98,20 +98,27 @@
   .scr-b{flex:1;padding:9px;display:grid;gap:6px;overflow:hidden}
   .g2{grid-template-columns:1fr 1fr}
   .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
-  .card .av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#a2a19c,#454440)}
-  .card .l{height:3px;width:60%;background:rgba(255,255,255,.22);border-radius:2px}
-  .card .l.s{width:38%}
+  .card .av{position:relative;overflow:hidden;width:30px;height:30px;border-radius:50%;background:radial-gradient(40% 36% at 50% 34%,#e8e6e0,rgba(232,230,224,0) 66%),linear-gradient(165deg,#8a8984,#2c2b26)}
+  .card:nth-child(2) .av{background:radial-gradient(40% 36% at 54% 31%,#dddbd5,rgba(221,219,213,0) 66%),linear-gradient(150deg,#7c7b76,#242320)}
+  .card:nth-child(3) .av{background:radial-gradient(40% 36% at 46% 33%,#e2e0da,rgba(226,224,218,0) 66%),linear-gradient(175deg,#86857f,#302f2a)}
+  .card:nth-child(4) .av{background:radial-gradient(40% 36% at 52% 30%,#d6d4ce,rgba(214,212,206,0) 66%),linear-gradient(160deg,#726f6a,#201f1b)}
+  .card .av::after{content:'';position:absolute;inset:0;background:var(--grain);background-size:90px;opacity:.24;mix-blend-mode:overlay}
+  .card .nm{font-family:var(--deco);font-size:.56rem;letter-spacing:.03em;color:#eceae4;line-height:1.1;text-align:center}
+  .card .ro{font-size:.38rem;letter-spacing:.12em;text-transform:uppercase;color:#a9a7a1}
   .card .pill{margin-top:2px;font-size:.42rem;letter-spacing:.12em;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:2px 7px;color:#d6d4ce}
   .tiles{grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
-  .tile{border-radius:8px;background:linear-gradient(135deg,#b4b3ae,#5a5955)}
-  .tile:nth-child(2){background:linear-gradient(135deg,#9a9994,#46453f)}
-  .tile:nth-child(3){background:linear-gradient(135deg,#cbcac4,#6e6d68)}
-  .tile:nth-child(4){background:linear-gradient(135deg,#86857f,#3b3a35)}
+  .tile{position:relative;overflow:hidden;border-radius:8px;background:#3a3934}
+  .tile::after{content:'';position:absolute;inset:0;background:var(--grain);background-size:110px;opacity:.26;mix-blend-mode:overlay}
+  .tile:nth-child(1){background:radial-gradient(58% 46% at 40% 30%,#d9d7d1,rgba(217,215,209,0) 64%),linear-gradient(150deg,#a7a6a0,#403f3a)}
+  .tile:nth-child(2){background:linear-gradient(0deg,#3a3934,rgba(58,57,52,0) 58%),radial-gradient(70% 42% at 62% 40%,#ceccc6,rgba(206,204,198,0) 60%),linear-gradient(150deg,#8d8c86,#33322d)}
+  .tile:nth-child(3){background:linear-gradient(125deg,#dedcd6 0%,rgba(222,220,214,0) 44%),linear-gradient(150deg,#b3b2ac,#4a4944)}
+  .tile:nth-child(4){background:radial-gradient(62% 56% at 72% 76%,#c9c7c1,rgba(201,199,193,0) 60%),linear-gradient(150deg,#7f7e79,#302f2b)}
   .bub{max-width:76%;padding:7px 9px;border-radius:12px;font-size:.5rem;line-height:1.5;color:#e9e3d6}
   .bub.me{align-self:flex-end;background:#e8e6e0;color:#16150f}
   .bub.them{align-self:flex-start;background:rgba(255,255,255,.08)}
   .pf{align-items:center;text-align:center;gap:7px;padding-top:14px}
-  .pf .av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#a2a19c,#454440)}
+  .pf .av{position:relative;overflow:hidden;width:52px;height:52px;border-radius:50%;background:radial-gradient(46% 40% at 50% 32%,#dad8d2,rgba(218,216,210,0) 66%),linear-gradient(160deg,#90908a,#38372f)}
+  .pf .av::after{content:'';position:absolute;inset:0;background:var(--grain);background-size:110px;opacity:.22;mix-blend-mode:overlay}
   .pf .nm{font-family:var(--deco);font-size:.74rem;letter-spacing:.12em}
   .pf .ro{font-size:.46rem;letter-spacing:.18em;color:#b7b5af;text-transform:uppercase}
   .pf .st{display:flex;gap:14px;margin-top:4px}
@@ -132,10 +139,10 @@
       <div class="phone on" data-cap="Discover creatives near you">
         <div class="scr"><div class="scr-h">Discover</div>
           <div class="scr-b g2">
-            <div class="card"><div class="av"></div><div class="l"></div><div class="l s"></div><div class="pill">Trust</div></div>
-            <div class="card"><div class="av"></div><div class="l"></div><div class="l s"></div><div class="pill">Trust</div></div>
-            <div class="card"><div class="av"></div><div class="l"></div><div class="l s"></div><div class="pill">Trust</div></div>
-            <div class="card"><div class="av"></div><div class="l"></div><div class="l s"></div><div class="pill">Trust</div></div>
+            <div class="card"><div class="av"></div><div class="nm">Maya R.</div><div class="ro">Stylist</div><div class="pill">Open</div></div>
+            <div class="card"><div class="av"></div><div class="nm">Jonah K.</div><div class="ro">Director</div><div class="pill">Open</div></div>
+            <div class="card"><div class="av"></div><div class="nm">Ava N.</div><div class="ro">Model</div><div class="pill">Open</div></div>
+            <div class="card"><div class="av"></div><div class="nm">Theo M.</div><div class="ro">Editor</div><div class="pill">Open</div></div>
           </div></div>
       </div>
       <div class="phone" data-cap="Projects &amp; moodboards">
@@ -144,7 +151,7 @@
       </div>
       <div class="phone" data-cap="Group chats &amp; voice notes">
         <div class="scr"><div class="scr-h">Chat</div>
-          <div class="scr-b"><div class="bub them">On set at 6?</div><div class="bub me">Sending the board now</div><div class="bub them">Perfect — love it</div><div class="bub me">🔥</div></div></div>
+          <div class="scr-b"><div class="bub them">On set at 6?</div><div class="bub me">Sending the board now</div><div class="bub them">Perfect — love it</div><div class="bub me">See you there</div></div></div>
       </div>
       <div class="phone" data-cap="Creative profiles">
         <div class="scr"><div class="scr-b pf"><div class="av"></div><div class="nm">Luna Ortiz</div><div class="ro">Makeup Artist</div>
@@ -259,7 +266,9 @@
   .mu-preview{position:relative;border-left:1px solid var(--hair);overflow:hidden;background:var(--bg2)}
   .mu-pv{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;display:flex;align-items:center;justify-content:center}
   .mu-pv.on{opacity:1}
-  .mu-pv .frame{width:62%;height:70%;border-radius:14px;display:flex;align-items:flex-end;padding:18px;color:#f1f0eb;font-family:var(--deco);letter-spacing:.14em;font-size:1rem;text-transform:uppercase}
+  .mu-pv .frame{position:relative;overflow:hidden;width:62%;height:70%;border-radius:14px;display:flex;align-items:flex-end;padding:20px;color:#f1f0eb;font-family:var(--deco);letter-spacing:.14em;font-size:1rem;text-transform:uppercase;box-shadow:inset 0 -90px 120px -40px rgba(0,0,0,.55)}
+  .mu-pv .frame::after{content:'';position:absolute;inset:0;background:var(--grain);background-size:150px;opacity:.24;mix-blend-mode:overlay;pointer-events:none}
+  .mu-pv .frame span{position:relative;z-index:2}
   .mu-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:22px var(--gut);border-top:1px solid var(--hair)}
   .mu-foot .c span{display:block}
   .mu-foot a{display:block;font-size:.76rem;color:var(--soft);margin-top:9px;font-family:var(--serif)}
@@ -276,10 +285,10 @@
       <a class="mu-item" href="https://apps.apple.com/app/id6762027423" data-pv="pv3"><span class="n">04</span><h2>Download</h2></a>
     </div>
     <div class="mu-preview">
-      <div class="mu-pv on" id="pv0"><div class="frame" style="background:linear-gradient(135deg,#b4b3ae,#45443f)">The story</div></div>
-      <div class="mu-pv" id="pv1"><div class="frame" style="background:linear-gradient(135deg,#9a9994,#3c3b36)">What you get</div></div>
-      <div class="mu-pv" id="pv2"><div class="frame" style="background:linear-gradient(135deg,#c9c8c2,#55544f)">Find your people</div></div>
-      <div class="mu-pv" id="pv3"><div class="frame" style="background:linear-gradient(135deg,#86857f,#2f2e2a)">On the App Store</div></div>
+      <div class="mu-pv on" id="pv0"><div class="frame" style="background:radial-gradient(55% 45% at 42% 30%,#d9d7d1,rgba(217,215,209,0) 62%),linear-gradient(150deg,#9b9a94,#2f2e2a)"><span>The story</span></div></div>
+      <div class="mu-pv" id="pv1"><div class="frame" style="background:linear-gradient(0deg,#2b2a26,rgba(43,42,38,0) 55%),radial-gradient(70% 45% at 60% 38%,#ceccc6,rgba(206,204,198,0) 58%),linear-gradient(150deg,#8b8a84,#2b2a26)"><span>What you get</span></div></div>
+      <div class="mu-pv" id="pv2"><div class="frame" style="background:radial-gradient(52% 44% at 60% 32%,#dedcd6,rgba(222,220,214,0) 62%),linear-gradient(150deg,#aeada7,#3a3935)"><span>Find your people</span></div></div>
+      <div class="mu-pv" id="pv3"><div class="frame" style="background:radial-gradient(60% 55% at 72% 74%,#c9c7c1,rgba(201,199,193,0) 60%),linear-gradient(150deg,#7c7b76,#282723)"><span>On the App Store</span></div></div>
     </div>
   </div>
   <div class="mu-foot">
