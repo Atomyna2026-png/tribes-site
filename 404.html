@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tribes</title>
+<meta name="description" content="Tribes — for creatives who collaborate." />
+<link rel="icon" type="image/png" href="/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0d0d0d; --ink: #f2f0ec; --soft: #b3b0aa; --muted: #7d7a74;
+    --line: rgba(242,240,236,.16); --hair: rgba(242,240,236,.10);
+    --serif: 'Cormorant Garamond', Garamond, Georgia, serif;
+    --sans: 'Inter', -apple-system, Helvetica, Arial, sans-serif;
+    --gut: clamp(18px, 5vw, 48px);
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 300;
+    line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: var(--gut);
+  }
+  a { color: inherit; text-decoration: none; }
+  .lbl { font-size: .58rem; letter-spacing: .34em; text-indent: .34em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+  .ava {
+    width: 92px; height: 92px; border-radius: 26%; margin: 0 auto 26px;
+    border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 2.4rem; color: var(--soft); overflow: hidden;
+  }
+  .ava img { width: 100%; height: 100%; object-fit: cover; }
+  h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 7vw, 3.4rem); letter-spacing: .02em; line-height: 1.1; }
+  .handle { color: var(--soft); margin-top: 10px; font-family: var(--serif); font-size: 1.15rem; }
+  p.sub { color: var(--soft); max-width: 42ch; margin: 22px auto 0; font-family: var(--serif); font-size: 1.05rem; }
+  .oval { position: relative; display: inline-block; margin-top: 40px; padding: 22px 46px; cursor: pointer; }
+  .oval svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .oval svg path { fill: none; stroke: var(--line); stroke-width: 1; transition: stroke .3s; }
+  .oval span { position: relative; font-size: .62rem; letter-spacing: .3em; text-indent: .3em; text-transform: uppercase; line-height: 1.9; display: block; }
+  .oval:hover svg path { stroke: var(--ink); }
+  .home { margin-top: 44px; }
+  .home a { font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--hair); padding-bottom: 3px; }
+  .home a:hover { color: var(--ink); }
+  .mark { font-family: var(--serif); font-weight: 300; font-size: 1.1rem; letter-spacing: .3em; text-indent: .3em; text-transform: uppercase; margin-bottom: 40px; }
+</style>
+</head>
+<body>
+  <a class="mark" href="/">TRIBES</a>
+
+  <!-- PROFILE (shown for /u/<username> links) -->
+  <div id="profile" style="display:none">
+    <div class="ava" id="ava"></div>
+    <h1 id="name">On Tribes</h1>
+    <div class="handle" id="handle"></div>
+    <p class="sub">is on Tribes — where creatives find collaborators, share work, and build together. Get the app to see their profile and connect.</p>
+    <a class="oval" href="https://apps.apple.com/app/id6762027423">
+      <svg viewBox="0 0 240 86" preserveAspectRatio="none" aria-hidden="true"><path d="M120 4 C186 4 236 20 236 43 C236 66 186 82 120 82 C54 82 4 66 4 43 C4 20 54 4 120 4 C142 3.4 160 4.6 176 7"/></svg>
+      <span>download<br/>on the app store</span>
+    </a>
+    <div class="home"><a href="/">tribes.network</a></div>
+  </div>
+
+  <!-- GENERIC NOT FOUND (any other unknown path) -->
+  <div id="notfound" style="display:none">
+    <span class="lbl">404</span>
+    <h1 style="margin-top:14px">Page not found</h1>
+    <p class="sub">The page you're looking for isn't here.</p>
+    <a class="oval" href="/">
+      <svg viewBox="0 0 240 86" preserveAspectRatio="none" aria-hidden="true"><path d="M120 4 C186 4 236 20 236 43 C236 66 186 82 120 82 C54 82 4 66 4 43 C4 20 54 4 120 4 C142 3.4 160 4.6 176 7"/></svg>
+      <span>back home</span>
+    </a>
+  </div>
+
+<script>
+(function () {
+  var path = location.pathname || '';
+  var m = path.match(/^\/u\/([^\/?#]+)/i);
+  if (m) {
+    var raw = decodeURIComponent(m[1]).replace(/[^A-Za-z0-9._-]/g, '').slice(0, 40);
+    if (raw) {
+      document.getElementById('handle').textContent = '@' + raw;
+      document.getElementById('name').textContent = '@' + raw;
+      document.getElementById('ava').textContent = raw.charAt(0).toUpperCase();
+      document.getElementById('profile').style.display = 'block';
+      document.title = '@' + raw + ' · Tribes';
+      return;
+    }
+  }
+  document.getElementById('notfound').style.display = 'block';
+})();
+</script>
+</body>
+</html>
