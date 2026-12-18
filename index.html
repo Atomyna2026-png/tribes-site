@@ -98,17 +98,19 @@
   .scr-b{flex:1;padding:9px;display:grid;gap:6px;overflow:hidden}
   .g2{grid-template-columns:1fr 1fr}
   .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
-  .card .av{position:relative;overflow:hidden;width:30px;height:30px;border-radius:50%;background:radial-gradient(40% 36% at 50% 34%,#e8e6e0,rgba(232,230,224,0) 66%),linear-gradient(165deg,#8a8984,#2c2b26)}
+  .card .av{position:relative;overflow:hidden;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(236,235,229,.22);background:radial-gradient(40% 36% at 50% 34%,#e8e6e0,rgba(232,230,224,0) 66%),linear-gradient(165deg,#8a8984,#2c2b26)}
   .card:nth-child(2) .av{background:radial-gradient(40% 36% at 54% 31%,#dddbd5,rgba(221,219,213,0) 66%),linear-gradient(150deg,#7c7b76,#242320)}
   .card:nth-child(3) .av{background:radial-gradient(40% 36% at 46% 33%,#e2e0da,rgba(226,224,218,0) 66%),linear-gradient(175deg,#86857f,#302f2a)}
   .card:nth-child(4) .av{background:radial-gradient(40% 36% at 52% 30%,#d6d4ce,rgba(214,212,206,0) 66%),linear-gradient(160deg,#726f6a,#201f1b)}
   .card .av::after{content:'';position:absolute;inset:0;background:var(--grain);background-size:90px;opacity:.24;mix-blend-mode:overlay}
+  .card .av span{position:relative;z-index:2;font-family:var(--deco);font-size:.58rem;letter-spacing:.04em;color:rgba(236,235,229,.74);line-height:1}
   .card .nm{font-family:var(--deco);font-size:.56rem;letter-spacing:.03em;color:#eceae4;line-height:1.1;text-align:center}
   .card .ro{font-size:.38rem;letter-spacing:.12em;text-transform:uppercase;color:#a9a7a1}
   .card .pill{margin-top:2px;font-size:.42rem;letter-spacing:.12em;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:2px 7px;color:#d6d4ce}
   .tiles{grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
   .tile{position:relative;overflow:hidden;border-radius:8px;background:#3a3934}
   .tile::after{content:'';position:absolute;inset:0;background:var(--grain);background-size:110px;opacity:.26;mix-blend-mode:overlay}
+  .tile svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;color:rgba(236,235,229,.52)}
   .tile:nth-child(1){background:radial-gradient(58% 46% at 40% 30%,#d9d7d1,rgba(217,215,209,0) 64%),linear-gradient(150deg,#a7a6a0,#403f3a)}
   .tile:nth-child(2){background:linear-gradient(0deg,#3a3934,rgba(58,57,52,0) 58%),radial-gradient(70% 42% at 62% 40%,#ceccc6,rgba(206,204,198,0) 60%),linear-gradient(150deg,#8d8c86,#33322d)}
   .tile:nth-child(3){background:linear-gradient(125deg,#dedcd6 0%,rgba(222,220,214,0) 44%),linear-gradient(150deg,#b3b2ac,#4a4944)}
@@ -117,8 +119,9 @@
   .bub.me{align-self:flex-end;background:#e8e6e0;color:#16150f}
   .bub.them{align-self:flex-start;background:rgba(255,255,255,.08)}
   .pf{align-items:center;text-align:center;gap:7px;padding-top:14px}
-  .pf .av{position:relative;overflow:hidden;width:52px;height:52px;border-radius:50%;background:radial-gradient(46% 40% at 50% 32%,#dad8d2,rgba(218,216,210,0) 66%),linear-gradient(160deg,#90908a,#38372f)}
+  .pf .av{position:relative;overflow:hidden;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(236,235,229,.24);background:radial-gradient(46% 40% at 50% 32%,#dad8d2,rgba(218,216,210,0) 66%),linear-gradient(160deg,#90908a,#38372f)}
   .pf .av::after{content:'';position:absolute;inset:0;background:var(--grain);background-size:110px;opacity:.22;mix-blend-mode:overlay}
+  .pf .av span{position:relative;z-index:2;font-family:var(--deco);font-size:1.05rem;letter-spacing:.08em;color:rgba(236,235,229,.82);line-height:1}
   .pf .nm{font-family:var(--deco);font-size:.74rem;letter-spacing:.12em}
   .pf .ro{font-size:.46rem;letter-spacing:.18em;color:#b7b5af;text-transform:uppercase}
   .pf .st{display:flex;gap:14px;margin-top:4px}
@@ -139,22 +142,22 @@
       <div class="phone on" data-cap="Discover creatives near you">
         <div class="scr"><div class="scr-h">Discover</div>
           <div class="scr-b g2">
-            <div class="card"><div class="av"></div><div class="nm">Maya R.</div><div class="ro">Stylist</div><div class="pill">Open</div></div>
-            <div class="card"><div class="av"></div><div class="nm">Jonah K.</div><div class="ro">Director</div><div class="pill">Open</div></div>
-            <div class="card"><div class="av"></div><div class="nm">Ava N.</div><div class="ro">Model</div><div class="pill">Open</div></div>
-            <div class="card"><div class="av"></div><div class="nm">Theo M.</div><div class="ro">Editor</div><div class="pill">Open</div></div>
+            <div class="card"><div class="av"><span>MR</span></div><div class="nm">Maya R.</div><div class="ro">Stylist</div><div class="pill">Open</div></div>
+            <div class="card"><div class="av"><span>JK</span></div><div class="nm">Jonah K.</div><div class="ro">Director</div><div class="pill">Open</div></div>
+            <div class="card"><div class="av"><span>AN</span></div><div class="nm">Ava N.</div><div class="ro">Model</div><div class="pill">Open</div></div>
+            <div class="card"><div class="av"><span>TM</span></div><div class="nm">Theo M.</div><div class="ro">Editor</div><div class="pill">Open</div></div>
           </div></div>
       </div>
       <div class="phone" data-cap="Projects &amp; moodboards">
         <div class="scr"><div class="scr-h">Moodboard</div>
-          <div class="scr-b tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div></div>
+          <div class="scr-b tiles"><div class="tile"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><path d="M26 84 V50 a24 24 0 0 1 48 0 V84" vector-effect="non-scaling-stroke"/><line x1="16" y1="84" x2="84" y2="84" vector-effect="non-scaling-stroke"/></svg></div><div class="tile"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><circle cx="50" cy="45" r="15" vector-effect="non-scaling-stroke"/><line x1="16" y1="70" x2="84" y2="70" vector-effect="non-scaling-stroke"/></svg></div><div class="tile"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><circle cx="50" cy="50" r="12" vector-effect="non-scaling-stroke"/><ellipse cx="50" cy="50" rx="34" ry="19" vector-effect="non-scaling-stroke"/><ellipse cx="50" cy="50" rx="19" ry="34" vector-effect="non-scaling-stroke"/></svg></div><div class="tile"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 34 Q50 14 86 34" vector-effect="non-scaling-stroke"/><path d="M14 50 Q50 30 86 50" vector-effect="non-scaling-stroke"/><path d="M14 66 Q50 46 86 66" vector-effect="non-scaling-stroke"/></svg></div></div></div>
       </div>
       <div class="phone" data-cap="Group chats &amp; voice notes">
         <div class="scr"><div class="scr-h">Chat</div>
           <div class="scr-b"><div class="bub them">On set at 6?</div><div class="bub me">Sending the board now</div><div class="bub them">Perfect — love it</div><div class="bub me">See you there</div></div></div>
       </div>
       <div class="phone" data-cap="Creative profiles">
-        <div class="scr"><div class="scr-b pf"><div class="av"></div><div class="nm">Luna Ortiz</div><div class="ro">Makeup Artist</div>
+        <div class="scr"><div class="scr-b pf"><div class="av"><span>LO</span></div><div class="nm">Luna Ortiz</div><div class="ro">Makeup Artist</div>
           <div class="st"><div><b>2.0k</b><span>TRUST</span></div><div><b>274</b><span>WORK</span></div><div><b>3</b><span>OPEN</span></div></div></div></div>
       </div>
     </div>
@@ -269,6 +272,7 @@
   .mu-pv .frame{position:relative;overflow:hidden;width:62%;height:70%;border-radius:14px;display:flex;align-items:flex-end;padding:20px;color:#f1f0eb;font-family:var(--deco);letter-spacing:.14em;font-size:1rem;text-transform:uppercase;box-shadow:inset 0 -90px 120px -40px rgba(0,0,0,.55)}
   .mu-pv .frame::after{content:'';position:absolute;inset:0;background:var(--grain);background-size:150px;opacity:.24;mix-blend-mode:overlay;pointer-events:none}
   .mu-pv .frame span{position:relative;z-index:2}
+  .mu-pv .frame svg.motif{position:absolute;inset:0;width:100%;height:100%;z-index:1;color:rgba(241,240,235,.5)}
   .mu-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:22px var(--gut);border-top:1px solid var(--hair)}
   .mu-foot .c span{display:block}
   .mu-foot a{display:block;font-size:.76rem;color:var(--soft);margin-top:9px;font-family:var(--serif)}
@@ -285,10 +289,10 @@
       <a class="mu-item" href="https://apps.apple.com/app/id6762027423" data-pv="pv3"><span class="n">04</span><h2>Download</h2></a>
     </div>
     <div class="mu-preview">
-      <div class="mu-pv on" id="pv0"><div class="frame" style="background:radial-gradient(55% 45% at 42% 30%,#d9d7d1,rgba(217,215,209,0) 62%),linear-gradient(150deg,#9b9a94,#2f2e2a)"><span>The story</span></div></div>
-      <div class="mu-pv" id="pv1"><div class="frame" style="background:linear-gradient(0deg,#2b2a26,rgba(43,42,38,0) 55%),radial-gradient(70% 45% at 60% 38%,#ceccc6,rgba(206,204,198,0) 58%),linear-gradient(150deg,#8b8a84,#2b2a26)"><span>What you get</span></div></div>
-      <div class="mu-pv" id="pv2"><div class="frame" style="background:radial-gradient(52% 44% at 60% 32%,#dedcd6,rgba(222,220,214,0) 62%),linear-gradient(150deg,#aeada7,#3a3935)"><span>Find your people</span></div></div>
-      <div class="mu-pv" id="pv3"><div class="frame" style="background:radial-gradient(60% 55% at 72% 74%,#c9c7c1,rgba(201,199,193,0) 60%),linear-gradient(150deg,#7c7b76,#282723)"><span>On the App Store</span></div></div>
+      <div class="mu-pv on" id="pv0"><div class="frame" style="background:radial-gradient(55% 45% at 42% 30%,#d9d7d1,rgba(217,215,209,0) 62%),linear-gradient(150deg,#9b9a94,#2f2e2a)"><svg class="motif" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><path d="M30 86 V48 a20 20 0 0 1 40 0 V86" vector-effect="non-scaling-stroke"/><line x1="20" y1="86" x2="80" y2="86" vector-effect="non-scaling-stroke"/></svg><span>The story</span></div></div>
+      <div class="mu-pv" id="pv1"><div class="frame" style="background:linear-gradient(0deg,#2b2a26,rgba(43,42,38,0) 55%),radial-gradient(70% 45% at 60% 38%,#ceccc6,rgba(206,204,198,0) 58%),linear-gradient(150deg,#8b8a84,#2b2a26)"><svg class="motif" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><circle cx="50" cy="48" r="11" vector-effect="non-scaling-stroke"/><ellipse cx="50" cy="48" rx="32" ry="17" vector-effect="non-scaling-stroke"/><ellipse cx="50" cy="48" rx="17" ry="32" vector-effect="non-scaling-stroke"/></svg><span>What you get</span></div></div>
+      <div class="mu-pv" id="pv2"><div class="frame" style="background:radial-gradient(52% 44% at 60% 32%,#dedcd6,rgba(222,220,214,0) 62%),linear-gradient(150deg,#aeada7,#3a3935)"><svg class="motif" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><path d="M24 30 L46 52 L72 26 L80 58 L40 74 Z" vector-effect="non-scaling-stroke" opacity=".55"/><circle cx="24" cy="30" r="2.6" fill="currentColor" stroke="none"/><circle cx="46" cy="52" r="2.6" fill="currentColor" stroke="none"/><circle cx="72" cy="26" r="2.6" fill="currentColor" stroke="none"/><circle cx="80" cy="58" r="2.6" fill="currentColor" stroke="none"/><circle cx="40" cy="74" r="2.6" fill="currentColor" stroke="none"/></svg><span>Find your people</span></div></div>
+      <div class="mu-pv" id="pv3"><div class="frame" style="background:radial-gradient(60% 55% at 72% 74%,#c9c7c1,rgba(201,199,193,0) 60%),linear-gradient(150deg,#7c7b76,#282723)"><svg class="motif" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1"><circle cx="50" cy="44" r="14" vector-effect="non-scaling-stroke"/><line x1="18" y1="70" x2="82" y2="70" vector-effect="non-scaling-stroke"/></svg><span>On the App Store</span></div></div>
     </div>
   </div>
   <div class="mu-foot">
